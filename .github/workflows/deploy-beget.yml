@@ -108,6 +108,19 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
+      - name: Inspect server dirs
+        env:
+          BEGET_HOST: ${{ secrets.BEGET_HOST }}
+          BEGET_USER: ${{ secrets.BEGET_USER }}
+          BEGET_PASS: ${{ secrets.BEGET_PASS }}
+        run: |
+          lftp -u "$BEGET_USER","$BEGET_PASS" "ftp://$BEGET_HOST" -e '
+            set ftp:ssl-allow no;
+            ls -la ansambl;
+            ls -la o-shkole;
+            bye
+          '
+
       - name: Upload to Beget
         env:
           BEGET_HOST: ${{ secrets.BEGET_HOST }}

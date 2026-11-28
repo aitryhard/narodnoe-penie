@@ -44,10 +44,10 @@
 
 @layer base {
   :root {
-    /* Зелёный (основной) - #35583e */
-    --c-primary: 53 88 62;
-    --c-primary-hover: 66 107 75;
-    --c-primary-deep: 40 69 51;
+    /* Зелёный (основной) - Pantone 18-0107 TCX Kale, #5a7247 */
+    --c-primary: 90 114 71;
+    --c-primary-hover: 76 98 56;
+    --c-primary-deep: 63 82 47;
 
     /* Пыльная роза (в этой палитре - тёплый тауп) - #b4ac9a */
     --c-rose-50: 232 227 217;

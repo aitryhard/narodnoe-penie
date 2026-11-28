@@ -81,14 +81,14 @@ const isActive = (href: string) =>
           </span>
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Основная навигация">
+        <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Основная навигация">
           {
             navLinks.map((link) => (
               <a
                 href={withBase(link.href)}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 class:list={[
-                  "rounded-full px-5 py-2.5 text-base transition-colors",
+                  "whitespace-nowrap rounded-full px-3 py-2.5 text-[14px] transition-colors xl:px-3.5 xl:text-[15px]",
                   isActive(link.href)
                     ? "text-ink bg-ink/10 font-medium"
                     : "text-ink-soft hover:bg-ink/5 hover:text-ink",
@@ -124,7 +124,7 @@ const isActive = (href: string) =>
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
-            <span class="hidden sm:inline">Кабинет</span>
+            <span class="hidden xl:inline">Кабинет</span>
           </a>
 
           <button
@@ -211,8 +211,8 @@ const isActive = (href: string) =>
           <div class="lg:col-span-4">
             <p class="font-display text-xl font-semibold">{siteConfig.name}</p>
             <p class="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-              {siteConfig.tagline}. Бережно передаём песенный фольклор живым звучанием -
-              офлайн в Петербурге и онлайн из любой точки.
+              {siteConfig.tagline}. Передаём песенный фольклор очно в Петербурге и онлайн
+              из любой точки.
             </p>
             <div class="mt-5 flex items-center gap-2">
               <a
@@ -285,7 +285,7 @@ const isActive = (href: string) =>
                 navLinks.map((link) => (
                   <li>
                     <a
-                href={withBase(link.href)}
+                      href={withBase(link.href)}
                       class="text-ink-soft hover:text-ink inline-flex min-h-8 items-center text-[16px] transition-colors"
                     >
                       {link.label}
@@ -301,7 +301,7 @@ const isActive = (href: string) =>
             <ul class="mt-4 space-y-2.5">
               <li>
                 <a
-                  href={withBase("/info-produkty#zhivye")}
+                  href={withBase("/o-shkole#offline")}
                   class="text-ink-soft hover:text-ink inline-flex min-h-8 items-center text-[16px] transition-colors"
                 >
                   Живые занятия в Петербурге
@@ -309,7 +309,7 @@ const isActive = (href: string) =>
               </li>
               <li>
                 <a
-                  href={withBase("/info-produkty#online")}
+                  href={withBase("/o-shkole#online")}
                   class="text-ink-soft hover:text-ink inline-flex min-h-8 items-center text-[16px] transition-colors"
                 >
                   Онлайн-занятия

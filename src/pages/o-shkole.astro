@@ -5,32 +5,62 @@ import Button from "../components/ui/Button.astro";
 import Photo from "../components/ui/Photo.astro";
 import Ornament from "../components/Ornament.astro";
 import { links } from "../config/links";
+import { images } from "../config/images";
 import { withBase } from "../utils/base";
 
-const values = [
+const projects = [
   {
-    title: "Слышим, а не считаем",
-    text: "Учимся строить песню слухом: вслушиваемся в интонацию, находим опору и не спешим до результата.",
+    id: "online",
+    title: "Онлайн-занятия",
+    text: "Камерные группы онлайн: полчаса распевки и полчаса новой песни. Тот же формат и та же глубина работы - из дома.",
+    price: "2 100 ₽",
+    note: "абонемент на 4 занятия",
+    href: links.signup,
+    cta: "Записаться",
+    photo: images.projects.online,
+    alt: "Онлайн-занятия школы",
   },
   {
-    title: "Источники, а не выдумки",
-    text: "Работаем с записями и расшифровками. Если песня сохранилась фрагментом - так и говорим об этом.",
+    id: "courses",
+    title: "Курсы по фольклору",
+    text: "Короткие курсы с конкретной темой: банные обряды, переходы, невестина баня, календарные песни.",
+    price: "от 2 200 ₽",
+    note: "6 курсов",
+    href: withBase("/info-produkty#proekty"),
+    cta: "Смотреть курсы",
+    photo: images.projects.courses,
+    alt: "Курсы по песенному фольклору",
   },
   {
-    title: "Группа вместо толпы",
-    text: "Небольшие группы, где слышно каждого. Это позволяет поправлять мягко и точно.",
+    id: "offline",
+    title: "Очная группа (запись)",
+    text: "Регулярные встречи вживую в центре Петербурга: учимся друг друга слышать, держим ансамбль и спокойно разбираем сложные места.",
+    price: "по запросу",
+    note: "малая группа",
+    href: links.signup,
+    cta: "Записаться",
+    photo: images.projects.offline,
+    alt: "Очная группа школы в Петербурге",
   },
   {
-    title: "Регулярность",
-    text: "Занятия идут системно: за месяц формируется привычка и появляется первая цельная песня.",
+    id: "ansambl",
+    title: "Ансамбль «Реченька»",
+    text: "Женский ансамбль, сформированный из круга продолжающих участниц. Собираемся, слушаем друг друга и держим общий звук.",
+    price: "по запросу",
+    note: "регулярные встречи",
+    href: withBase("/ansambl"),
+    cta: "Подробнее",
+    photo: images.projects.ansambl,
+    alt: "Ансамбль «Реченька»",
   },
 ];
 ---
 
 <BaseLayout title="О школе">
   <PageHero
+    compactTitle
     title="Женская школа народного пения"
-    intro="Школа для тех, кто хочет петь не «просто песни», а настоящие: с их характером, историей и особенным строем. Мы собираем женщин вокруг материала, который обычно остаётся на бумаге."
+    intro="Здесь поют и осмысляют фольклор, изучают родные традиции и начинают звучать аутентично."
   />
 
   <section class="wrap pt-14 pb-16 sm:pt-16 sm:pb-20">
@@ -38,66 +68,165 @@ const values = [
 
     <div class="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="card flex flex-col bg-surface p-7 sm:p-10">
-        <h2 class="text-2xl">Как всё устроено</h2>
-        <div class="prose-body mt-5 flex-1">
-          <p class="text-pretty">
-            Занятие начинается не с нот, а с того, как песня звучала раньше. Мы
-            разбираем текст, затем - мелодию, и только потом берёмся за дыхание и
-            подачу. Так голос учится слышать традицию, а не копировать чужую манеру.
+        <div class="prose-body flex-1 text-pretty">
+          <p>Школа была основана в 2016 году в Санкт-Петербурге.</p>
+          <p>
+            Основательница и ведущая Мария Рожко (Полянская), ученица известного
+            этномузыколога, собирателя и фольклориста Юрия Ефимовича Чиркова.
           </p>
-          <p class="text-pretty">
-            Формат зависит от задачи. Кто-то приходит с одной любимой песней и уходит
-            с готовым концертным номером. Кто-то проходит путь от азов до протяжной
-            календарной песни - на это уходят месяцы, и это тоже хороший результат.
+          <p>
+            За десять лет активной деятельности школы под руководством Марии Рожко
+            состоялось более десятка отчётных вечёрок и концертов, проведено множество
+            календарных обрядов и банных девичников, а также две обрядовые традиционные
+            свадьбы. На занятиях женщины осваивают редкие фольклорные песни, записанные
+            этнографами у носительниц традиций разных регионов России, и реализуют
+            полученные знания на практике - в фольклорном ансамбле, сольном исполнении
+            для личных задач и в реальных обрядах.
           </p>
-          <p class="text-pretty">
-            Все занятия ведутся вживую: офлайн в акустическом зале в центре Петербурга
-            и онлайн с видео и звуком. Форматы совпадают по программе, разница только в
-            том, где вы находитесь.
+          <p>
+            На сегодня в школе три основных направления: живые занятия в центре
+            Петербурга (по записи), онлайн-проекты по песенному фольклору (всегда в
+            доступе), а также женский ансамбль «Реченька», сформированный из круга
+            продолжающих участниц.
+          </p>
+          <p>
+            Миссия школы: бережная передача женщинам традиционного песенного фольклора
+            по средствам живого исполнения, изучения смыслов и участия в обрядах, а
+            также по средствам онлайн занятий, с целью дальнейшего сохранения архаичных
+            народных песен и привнесения их в современную жизнь.
           </p>
         </div>
 
-        <div class="mt-8 flex flex-wrap gap-3 border-t border-ink/5 pt-7">
-          <Button href={withBase("/info-produkty")} variant="primary">Смотреть инфо-продукты</Button>
+        <div class="mt-8 flex flex-wrap gap-2 border-t border-ink/10 pt-6">
+          <Button href="#online" variant="soft" size="sm">Онлайн-группа</Button>
+          <Button href="#courses" variant="soft" size="sm">Курсы по фольклору</Button>
+          <Button href="#ansambl" variant="soft" size="sm">Ансамбль «Реченька»</Button>
         </div>
       </div>
 
-      <div class="lg:relative">
+      <div class="lg:sticky lg:top-28 lg:self-start">
         <Photo
-          src={withBase("/img/o-shkole.jpg")}
-          alt="Занятие школы - ведущая с ученицами поют вместе"
-          width={634}
-          height={952}
-          class="aspect-[3/4] lg:absolute lg:inset-0"
+          src={withBase(images.school)}
+          alt="Ведущая школы"
+          width={1200}
+          height={1500}
+          class="aspect-[3/4] w-full"
+          imgClass="object-[62%_center]"
         />
       </div>
     </div>
   </section>
 
-  <section class="wrap pb-16 sm:pb-20">
-    <div class="card bg-rose-100 p-7 text-center sm:p-10">
-      <h2 class="text-balance text-2xl sm:text-3xl">Как это звучит вживую</h2>
-      <p class="mx-auto mt-3 max-w-xl text-pretty text-[16px] leading-relaxed text-ink-soft">
-        Записи открытых занятий, фрагменты концертов и рассказы ведущей - в
-        сообществе школы во ВКонтакте.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <Button href={links.vk} variant="primary">Смотреть во ВКонтакте</Button>
-      </div>
+  <section id="proekty" class="wrap scroll-mt-28 pb-16 sm:pb-20">
+    <h2 class="text-balance text-2xl sm:text-3xl">Актуальные проекты</h2>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      {
+        projects.map((project) => (
+          <article
+            id={project.id}
+            class="flex scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-surface shadow-card"
+          >
+            {project.photo ? (
+              <img
+                src={withBase(project.photo)}
+                alt={project.alt}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover object-top"
+              />
+            ) : (
+              <div
+                class="relative flex aspect-[4/3] flex-col items-center justify-center gap-4 overflow-hidden bg-sand-100"
+                style="background-image: radial-gradient(120% 100% at 20% 0%, rgb(var(--c-primary) / 0.14), transparent 60%), radial-gradient(120% 100% at 100% 100%, rgb(var(--c-mustard) / 0.2), transparent 55%);"
+              >
+                <Ornament class="w-2/3 opacity-60" />
+                <span class="text-xs text-ink-mute">Фотография проекта</span>
+              </div>
+            )}
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 class="font-display text-xl">{project.title}</h3>
+              <p class="mt-2.5 flex-1 text-[16px] leading-relaxed text-ink-soft text-pretty">
+                {project.text}
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-ink/10 pt-4">
+                <div>
+                  <p class="text-xs text-ink-mute">Стоимость</p>
+                  <p class="mt-1 inline-block border-b-[3px] border-mustard pb-0.5 font-display text-xl font-semibold text-ink">
+                    {project.price}
+                  </p>
+                  <p class="mt-1 text-xs text-ink-mute">{project.note}</p>
+                </div>
+                <Button href={project.href} variant="ghost" size="sm">
+                  {project.cta}
+                </Button>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 
   <section class="wrap pb-16 sm:pb-20">
-    <h2 class="text-balance text-2xl sm:text-3xl">На чём держится школа</h2>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2">
-      {
-        values.map((value) => (
-          <div class="card bg-surface p-7">
-            <h3 class="text-xl">{value.title}</h3>
-            <p class="mt-2.5 text-[16px] leading-relaxed text-ink-soft">{value.text}</p>
+    <div class="card overflow-hidden bg-rose-100">
+      <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="relative p-7 sm:p-10 lg:py-12">
+          <svg
+            viewBox="0 0 180 180"
+            fill="none"
+            class="pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-primary/15 sm:h-48 sm:w-48"
+            aria-hidden="true"
+          >
+            <path
+              d="M28 158C58 120 86 92 132 62"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"></path>
+            <path
+              d="M64 122c-18-2-30 8-36 24 17 4 31-4 36-24Z"
+              fill="currentColor"></path>
+            <path
+              d="M88 96c-16-6-30-1-40 12 14 8 30 4 40-12Z"
+              fill="currentColor"></path>
+            <path
+              d="M112 76c-12-9-27-8-38 2 11 10 27 10 38-2Z"
+              fill="currentColor"></path>
+            <path
+              d="M78 112c15-9 30-7 41 4-12 10-29 9-41-4Z"
+              fill="currentColor"
+              opacity="0.7"></path>
+            <path
+              d="M103 88c15-8 29-5 39 6-12 9-28 7-39-6Z"
+              fill="currentColor"
+              opacity="0.7"></path>
+          </svg>
+
+          <div class="relative">
+            <Ornament align="start" class="mb-5" />
+            <h2 class="text-balance text-2xl sm:text-3xl">Как это звучит вживую?</h2>
+            <p class="mt-3 max-w-xl text-pretty text-[16px] leading-relaxed text-ink-soft">
+              Записи открытых занятий, фрагменты концертов и рассказы ведущей - в
+              сообществе школы во ВКонтакте.
+            </p>
+            <div class="mt-6">
+              <Button href={links.vk} variant="primary">Смотреть в ВК</Button>
+            </div>
           </div>
-        ))
-      }
+        </div>
+
+        <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto">
+          <Photo
+            src={withBase(images.banner)}
+            alt="Участницы школы поют в зале"
+            width={634}
+            height={952}
+            class="absolute inset-0 h-full w-full rounded-none shadow-none"
+            imgClass="object-[center_30%]"
+          />
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

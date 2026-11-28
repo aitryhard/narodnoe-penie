@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/ui/Button.astro";
+import Photo from "../components/ui/Photo.astro";
+import Ornament from "../components/Ornament.astro";
+import { links } from "../config/links";
+import { withBase } from "../utils/base";
+---
+
+<BaseLayout title="Ансамбль «Реченька»">
+  <PageHero
+    title="Ансамбль «Реченька»"
+    intro="Женский ансамбль, сформированный из круга продолжающих участниц школы."
+  />
+
+  <section class="wrap pt-14 pb-16 sm:pt-16 sm:pb-20">
+    <Ornament class="mb-10" />
+
+    <div class="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div class="card flex flex-col bg-surface p-7 sm:p-10">
+        <div class="prose-body flex-1 text-pretty">
+          <p>
+            Групповое офлайн-занятие: собираемся в ансамбль, слушаем друг друга и держим
+            общий звук - от общей распевки до песни, которую поём вместе.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3 border-t border-ink/5 pt-7">
+          <Button href={links.signup} variant="primary">Записаться</Button>
+          <Button href={links.vk} variant="ghost">Смотреть в ВК</Button>
+        </div>
+      </div>
+
+      <Photo
+        src={withBase("/img/ansambl.jpg")}
+        alt="Ведущая ансамбля «Реченька»"
+        width={1400}
+        height={2100}
+        class="aspect-[4/5] w-full"
+        imgClass="object-top"
+      />
+    </div>
+  </section>
+</BaseLayout>

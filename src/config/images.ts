@@ -1,5 +1,5 @@
 /**
- * Изображения главной страницы.
+ * Изображения страниц.
  *
  * Пустая строка означает, что фотографии пока нет - компонент рисует
  * нейтральную заглушку. Заказчик кладёт файл в public/img/ и прописывает
@@ -12,6 +12,12 @@ export const images: {
   lessons: string;
   /** Портрет ведущей. */
   lead: string;
+  /** Портрет рядом с описанием на странице «О школе». */
+  school: string;
+  /** Фото карточек «Актуальные проекты». */
+  projects: Record<"online" | "courses" | "offline" | "ansambl", string>;
+  /** Фото баннера «Как это звучит вживую». */
+  banner: string;
   /** Обложки курсов: ключ - slug курса. */
   courses: Record<string, string>;
   /** Фото форматов участия: ключ - якорь формата. */
@@ -20,6 +26,14 @@ export const images: {
   hero: "/img/zastavka.jpg",
   lessons: "/img/o-shkole.jpg",
   lead: "/img/o-vedushej.jpg",
+  school: "/img/zastavka.jpg",
+  projects: {
+    online: "",
+    courses: "/img/projects/courses.jpg",
+    offline: "/img/projects/offline.jpg",
+    ansambl: "/img/projects/ansambl.jpg",
+  },
+  banner: "/img/o-shkole.jpg",
   courses: {
     "pesni-bannyh-obryadov": "",
     perehody: "",

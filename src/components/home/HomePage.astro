@@ -153,10 +153,10 @@ const toneClass = {
       <h2 class="text-balance mt-2 text-2xl sm:text-3xl">Форматы участия</h2>
     </div>
     <a
-      href={withBase("/info-produkty")}
+      href={withBase("/o-shkole#proekty")}
       class="link-underline inline-flex min-h-8 shrink-0 self-start items-center text-[16px] text-ink-soft hover:text-ink sm:self-auto"
     >
-      Все инфо-продукты
+      Все проекты
     </a>
   </div>
 
@@ -164,6 +164,8 @@ const toneClass = {
     {
       lessonCards.map((lesson, index) => {
         const photo = images.formats[lesson.anchor];
+        const anchor = lesson.anchor === "zhivye" ? "offline" : lesson.anchor;
+        const href = withBase(`/o-shkole#${anchor}`);
         const alone =
           lessonCards.length % 2 === 1 && index === lessonCards.length - 1;
         return (
@@ -209,8 +211,8 @@ const toneClass = {
                   </p>
                   <p class="mt-1 text-xs text-ink-mute">{lesson.priceNote}</p>
                 </div>
-                <Button href={links.buy} variant="primary" size="sm">
-                  Купить курс
+                <Button href={href} variant="primary" size="sm">
+                  Подробнее
                 </Button>
               </div>
             </div>
@@ -488,12 +490,12 @@ const toneClass = {
     <div class="relative">
       <h2 class="text-balance text-2xl sm:text-3xl">Начните с одной песни</h2>
       <p class="mx-auto mt-4 max-w-xl text-pretty text-[18px] leading-relaxed text-sand-200">
-        Посмотрите инфо-продукты и выберите формат - живые занятия в Петербурге,
-        онлайн-группу или отдельный обучающий проект.
+        Посмотрите онлайн-школу: короткие курсы с конкретной темой - от банных
+        обрядов до календарных песен.
       </p>
       <div class="mt-9 flex flex-wrap justify-center gap-3">
         <Button href={withBase("/info-produkty")} variant="mustard" size="lg">
-          Смотреть инфо-продукты
+          Смотреть онлайн-школу
         </Button>
       </div>
     </div>

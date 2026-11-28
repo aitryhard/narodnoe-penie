@@ -1,7 +1,7 @@
 ---
 export interface Props {
   href?: string;
-  variant?: "primary" | "mustard" | "ghost" | "dark";
+  variant?: "primary" | "mustard" | "ghost" | "soft" | "dark";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
   class?: string;
@@ -37,6 +37,7 @@ const variants = {
   mustard:
     "border-transparent bg-mustard text-ink shadow-soft hover:bg-mustard-hover hover:shadow-lift",
   ghost: "border-ink/10 bg-surface text-ink hover:border-ink/20 hover:bg-sand-50",
+  soft: "border-primary/20 bg-primary/5 text-primary-deep hover:border-primary/35 hover:bg-primary/10",
   dark: "border-transparent bg-ink text-sand-50 shadow-soft hover:bg-ink/90 hover:shadow-lift",
 };
 

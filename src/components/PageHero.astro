@@ -5,9 +5,11 @@ import { withBase, stripBase, normalizePath } from "../utils/base";
 export interface Props {
   title: string;
   intro?: string;
+  /** Чуть меньший заголовок - для длинных названий разделов. */
+  compactTitle?: boolean;
 }
 
-const { title, intro } = Astro.props;
+const { title, intro, compactTitle = false } = Astro.props;
 
 const path = normalizePath(stripBase(Astro.url.pathname));
 const section = navLinks.find((link) => normalizePath(link.href) === path);
@@ -42,7 +44,12 @@ crumbs.push(section ? { label: section.label } : { label: title });
 
   <div class="mt-6 max-w-3xl">
     <h1
-      class="text-balance text-3xl leading-[1.15] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.1]"
+      class:list={[
+        "text-balance",
+        compactTitle
+          ? "text-[26px] leading-[1.2] sm:text-[34px] lg:text-[42px]"
+          : "text-3xl leading-[1.15] sm:text-4xl sm:leading-[1.15] lg:text-5xl lg:leading-[1.1]",
+      ]}
     >
       {title}
     </h1>

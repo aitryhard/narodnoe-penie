@@ -13,7 +13,8 @@ export type NavLink = { label: string; href: string };
 export const navLinks: NavLink[] = [
   { label: "О школе", href: "/o-shkole" },
   { label: "О ведущей", href: "/o-veduschej" },
-  { label: "Инфо-продукты", href: "/info-produkty" },
+  { label: "Онлайн-школа", href: "/info-produkty" },
+  { label: "Ансамбль «Реченька»", href: "/ansambl" },
   { label: "Отзывы", href: "/otzyvy" },
   { label: "Контакты", href: "/kontakty" },
 ];

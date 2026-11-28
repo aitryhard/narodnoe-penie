@@ -52,6 +52,59 @@ jobs:
       - name: Copy API into dist
         run: cp -R api dist/api
 
+      - name: Write course materials links
+        env:
+          COURSE_LINK_PEREHODY: ${{ secrets.COURSE_LINK_PEREHODY }}
+          COURSE_LINK_PESNI_BANNYH: ${{ secrets.COURSE_LINK_PESNI_BANNYH }}
+          COURSE_LINK_NEVESTINA: ${{ secrets.COURSE_LINK_NEVESTINA }}
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const dir = 'dist/api/content/courses';
+          fs.mkdirSync(dir, { recursive: true });
+
+          const courses = [
+            {
+              slug: 'perehody',
+              url: process.env.COURSE_LINK_PEREHODY,
+              text: 'Открыть курс «Переходы» в Telegram',
+            },
+            {
+              slug: 'pesni-bannyh-obryadov',
+              url: process.env.COURSE_LINK_PESNI_BANNYH,
+              text: 'Открыть курс «Песни банных обрядов» в Telegram',
+            },
+            {
+              slug: 'nevestina-banya',
+              url: process.env.COURSE_LINK_NEVESTINA,
+              text: 'Открыть материалы курса «Невестина баня» на Яндекс Диске',
+            },
+          ];
+
+          const missing = courses.filter((course) => !course.url);
+          if (missing.length) {
+            console.error('Missing course link secrets: ' + missing.map((course) => course.slug).join(', '));
+            process.exit(1);
+          }
+
+          for (const course of courses) {
+            const data = {
+              blocks: [
+                { type: 'heading', text: 'Материалы курса' },
+                { type: 'link', src: course.url, text: course.text },
+              ],
+            };
+            fs.writeFileSync(
+              path.join(dir, `${course.slug}.json`),
+              JSON.stringify(data, null, 2) + '\n',
+              'utf8',
+            );
+            console.log(`wrote ${course.slug}.json`);
+          }
+          NODE
+
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

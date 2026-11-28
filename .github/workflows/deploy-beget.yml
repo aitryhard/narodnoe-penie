@@ -117,6 +117,8 @@ jobs:
           lftp -u "$BEGET_USER","$BEGET_PASS" "ftp://$BEGET_HOST" -e '
             set ftp:ssl-allow no;
             ls -la;
+            ls -la narodnoe-penie.ru;
+            ls -la narodnoe-penie.ru/public_html;
             ls -la ansambl;
             ls -la o-shkole;
             bye

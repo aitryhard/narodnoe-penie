@@ -26,9 +26,9 @@ export const images: {
   hero: "/img/zastavka.jpg",
   lessons: "/img/o-shkole.jpg",
   lead: "/img/o-vedushej.jpg",
-  school: "/img/zastavka.jpg",
+  school: "/img/school.jpg",
   projects: {
-    online: "",
+    online: "/img/projects/online.jpg",
     courses: "/img/projects/courses.jpg",
     offline: "/img/projects/offline.jpg",
     ansambl: "/img/projects/ansambl.jpg",

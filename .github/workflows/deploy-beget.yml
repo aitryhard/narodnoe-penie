@@ -119,9 +119,17 @@ jobs:
             ls -la;
             ls -la ansambl;
             ls -la o-shkole;
-            cat .htaccess;
             bye
           '
+
+      - name: Check live pages
+        run: |
+          for u in / /o-shkole/ /ansambl/; do
+            code=$(curl -sS -L --max-time 20 -o /tmp/page.html -w "%{http_code}" "https://narodnoe-penie.ru$u" || true)
+            echo "=== $u [$code] $(wc -c < /tmp/page.html 2>/dev/null || echo 0) bytes"
+            grep -o "<title>[^<]*" /tmp/page.html | head -1 || true
+            grep -o "Здесь поют и осмысляют" /tmp/page.html | head -1 || true
+          done
 
       - name: Upload to Beget
         env:
